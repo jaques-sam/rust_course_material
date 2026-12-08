@@ -1,7 +1,7 @@
 [package]
 name = "code_samples"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [features]
 # Opt in to the examples that intentionally fail to compile, to see the compiler error:
@@ -22,7 +22,7 @@ ptr_arg = "allow"
 async-trait = "0.1.83"
 cooptex = "0.2.1"
 futures = "0.3"
-mockall = "0.13.0"
+mockall = "0.15.0"
 serde = {version = "1.0.211", features = ["derive"]}
 serde_json = "1.0.132"
 tokio = { version = "1.29", features = ["macros", "rt"] }
