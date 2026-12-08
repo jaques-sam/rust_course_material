@@ -12,9 +12,9 @@ Make sure you have rust installed:
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-Run an example ./examples/variables_and_constants.rs:
+Run an example ./examples/mutability.rs:
 ```sh
-cargo run --example variables_and_constants
+cargo run --example mutability
 ```
 
 To verify all example code:
@@ -24,12 +24,36 @@ cd rust_course_material
 cargo clippy --workspace --all-targets --tests --examples -- -D warnings
 ```
 
-Some test from the examples are explicitly failing to build.
-Build all tests using
+Some examples intentionally fail to compile, to show the compiler error
+(e.g. `borrowing`, `variables_and_constants`, see `required-features` in `Cargo.toml`).
+They only build with the `compile-errors` feature:
+
+```sh
+cargo run --example borrowing --features compile-errors
+```
+
+Run the tests of the examples:
 
 ```sh
 cargo test --examples
 ```
+
+### Code on the slides
+
+The slides of the Rust presentation (`slides/build.py`) include their Rust code
+from these examples. A slide shows the whole file, or only the lines between anchor comments:
+
+```rust
+fn main() {
+    // ANCHOR: init
+    let v = vec![1, 2, 3];  // only this line is shown, dedented
+    // ANCHOR_END: init
+}
+```
+
+An anchor can be opened and closed several times: its parts are joined, each part dedented on its own.
+That hides a `main()` wrapper or helper code that the slide doesn't need.
+Keep the anchor names when editing an example, the slides refer to them.
 
 
 ## Exercises
