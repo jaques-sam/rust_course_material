@@ -1,13 +1,19 @@
+// ANCHOR: deref
 use std::ops::Deref;
 
-struct MyBox<T>(T); // tuple struct
+// ANCHOR_END: deref
+// ANCHOR: my_box
+// Own smart pointer
+struct MyBox<T>(T);
 
 impl<T> MyBox<T> {
     fn new(x: T) -> MyBox<T> {
         MyBox(x)
     }
 }
+// ANCHOR_END: my_box
 
+// ANCHOR: deref
 impl<T> Deref for MyBox<T> {
     type Target = T;
 
@@ -16,17 +22,9 @@ impl<T> Deref for MyBox<T> {
     }
 }
 
-fn hello(name: &str) {
-    println!("Hello {}!", name);
-}
-
 fn main() {
     let x = 5;
     let y = MyBox::new(x);
     assert_eq!(5, *y);
-
-    let name = Box::new(String::from("Sam"));
-    hello(&name); // &Box<String> -> &String -> &str
-
-    hello(&(*name)[..]); // without Deref coercion
 }
+// ANCHOR_END: deref

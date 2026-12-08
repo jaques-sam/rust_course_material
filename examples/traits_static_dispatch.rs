@@ -2,6 +2,7 @@ trait Animal {
     fn noise(&self) -> &str;
 }
 
+// ANCHOR: zoo
 struct Zoo<T: Animal> {
     animals: Vec<T>,
 }
@@ -13,6 +14,7 @@ impl<T: Animal> Zoo<T> {
         }
     }
 }
+// ANCHOR_END: zoo
 
 fn main() {
     struct Dog {

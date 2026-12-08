@@ -1,33 +1,31 @@
+// ANCHOR: trait
 trait Animal {
-    fn noise(&self) -> String {
-        String::from("") // default impl
-    }
-    fn has_tail(&self) -> bool; // TO IMPLEMENT
-}
+    fn noise(&self) -> String;
 
-struct Dog {
-    name: String,
-}
-
-impl Animal for Dog {
-    fn noise(&self) -> String {
-        String::from("woof!")
-    }
     fn has_tail(&self) -> bool {
         true
     }
 }
+// ANCHOR_END: trait
 
-impl Dog {
-    fn new(name: String) -> Self {
-        // equal to new<T: Dog>
-        Dog { name } // omit param name: param name == arg name
-    }
-    fn fetch(&self) {}
+// ANCHOR: impl
+struct Dog { name: String }
+
+impl Animal for Dog {
+    fn noise(&self) -> String { "woof!".to_string() }
+    fn has_tail(&self) -> bool { true }
 }
 
+impl Dog {
+    fn new(name: &str) -> Self {
+        Dog { name: name.to_string() }
+    }
+    fn fetch(&self) { }
+}
+// ANCHOR_END: impl
+
 fn main() {
-    let dog = Dog::new(String::from("Fifi"));
+    let dog = Dog::new("Fifi");
     println!("Dog {} does {}", dog.name, dog.noise());
 
     dog.fetch();

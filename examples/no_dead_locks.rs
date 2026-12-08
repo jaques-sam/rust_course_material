@@ -1,13 +1,26 @@
+// ANCHOR: slide
 use cooptex::*;
 
+// ANCHOR_END: slide
+use std::thread;
+
 fn main() {
-    let a = CoopMutex::new(42);
+    // ANCHOR: slide
+    let (a, b) = (CoopMutex::new(0), CoopMutex::new(0));
 
-    retry_loop(|| {
-        let first = a.lock()?.unwrap();
-        let second = a.lock()?.unwrap(); // will panic
-
-        assert_eq!(*first + *second, 84);
-        Ok(())
+    thread::scope(|s| {
+        s.spawn(|| retry_loop(|| {
+            let _a = a.lock()?.unwrap();
+            let _b = b.lock()?.unwrap();  // `?`: drop locks & retry
+            Ok(())
+        }));
+        s.spawn(|| retry_loop(|| {
+            let _b = b.lock()?.unwrap();
+            let _a = a.lock()?.unwrap();
+            Ok(())
+        }));
     });
+    // ANCHOR_END: slide
+
+    println!("no dead lock");
 }

@@ -1,10 +1,10 @@
-#[allow(unused)]
+// ANCHOR: slide
 enum Message {
-    Quit,
-    Move{x: i32, y: i32},
-    Write(String),
+    Quit,  // first variant
+    Move{x: i32, y: i32},  // struct
+    Write(String),  // tuple struct
     ChangeColor(i32, i32, i32),  // tuple struct
-}  // biggest value size => Message size
+}  // biggest variant size => Message size
 
 impl Message {
     fn call(&self) {
@@ -12,7 +12,10 @@ impl Message {
     }
 }
 
+// ANCHOR_END: slide
 fn main() {
+    // ANCHOR: slide
     let m = Message::Write(String::from("hello"));
     m.call();
+    // ANCHOR_END: slide
 }

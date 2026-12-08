@@ -3,11 +3,47 @@ name = "code_samples"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+# Opt in to the examples that intentionally fail to compile, to see the compiler error:
+# `cargo run --example borrowing --features compile-errors`
+compile-errors = []
+
+[lints.rust]
+# Slide code favours readability: unused items and C-style names are fine
+unused = "allow"
+non_snake_case = "allow"
+
+[lints.clippy]
+# Slide code shows these patterns on purpose
+let_and_return = "allow"
+ptr_arg = "allow"
+
 [dev-dependencies]
 async-trait = "0.1.83"
 cooptex = "0.2.1"
+futures = "0.3"
 mockall = "0.13.0"
 serde = {version = "1.0.211", features = ["derive"]}
 serde_json = "1.0.132"
 tokio = { version = "1.29", features = ["macros", "rt"] }
 uuid = "1.11"
+
+[[example]]
+name = "borrowing"
+required-features = ["compile-errors"]
+
+[[example]]
+name = "lifetime_constraints"
+required-features = ["compile-errors"]
+
+[[example]]
+name = "lifetimes_missing"
+required-features = ["compile-errors"]
+
+[[example]]
+name = "mut_borrow_twice"
+required-features = ["compile-errors"]
+
+[[example]]
+name = "variables_and_constants"
+required-features = ["compile-errors"]

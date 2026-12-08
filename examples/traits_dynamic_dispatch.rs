@@ -1,9 +1,7 @@
-
 trait Animal {
     fn noise(&self) -> &str { "" } // default impl
 }
 
-#[allow(unused)]
 struct Dog {
     name: &'static str,
 }
@@ -20,10 +18,9 @@ impl Dog {  // equal to new<T: Dog>
     }
 }
 
-//-----------
-
+// ANCHOR: zoo
 struct Zoo {
-    animals: Vec<Box<dyn Animal>>,  // Box has a fixed size
+    animals: Vec<Box<dyn Animal>>, // fat pointer
 }
 
 impl Zoo {
@@ -33,6 +30,7 @@ impl Zoo {
         }
     }
 }
+// ANCHOR_END: zoo
 
 fn main() {
     let zoo = Zoo {
